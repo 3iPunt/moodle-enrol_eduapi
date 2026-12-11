@@ -1,5 +1,16 @@
 # Changes
 
+## 1.2.1 (2026-12-11)
+
+Moodle 5.3 compatibility release. No functional changes, no database schema changes
+and no new settings. Supported: Moodle 4.5 – 5.3.
+
+- Moodle 5.3 is now supported. Tested on Moodle 4.5, 5.1 and 5.3.
+- On Moodle 5.3, users are created and updated through the new `\core\user` API, so
+  synchronisation no longer triggers deprecation notices for `user_create_user()` and
+  `user_update_user()`. Earlier Moodle versions keep using those functions, and
+  behaviour is unchanged on every version, including the `user_updated` event.
+
 ## 1.2.0 (2026-08-30)
 
 Course content and enrolment dates, plus a unified attribute grammar. No

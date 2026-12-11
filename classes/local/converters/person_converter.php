@@ -24,6 +24,7 @@
 
 namespace enrol_eduapi\local\converters;
 
+use core\user;
 use core_text;
 use core_user;
 use dml_exception;
@@ -446,10 +447,16 @@ class person_converter {
      */
     public static function create_user_from_person(person $person, string $moodlefield, string $sourcevalue): stdClass {
         global $CFG, $DB;
-        require_once($CFG->dirroot . '/user/lib.php');
 
         $userdata = self::build_new_user_data($person, $moodlefield, $sourcevalue);
-        $newuserid = user_create_user($userdata, false, false);
+        // Moodle 5.3 deprecates user_create_user() in favour of \core\user::create_user(), which does
+        // not exist before 5.3: use whichever this Moodle provides.
+        if (method_exists(user::class, 'create_user')) {
+            $newuserid = user::create_user($userdata, false, false);
+        } else {
+            require_once($CFG->dirroot . '/user/lib.php');
+            $newuserid = user_create_user($userdata, false, false);
+        }
 
         return $DB->get_record('user', ['id' => $newuserid]);
     }
@@ -459,8 +466,9 @@ class person_converter {
      * `user_field_update_existing` (see should_update_existing_users()).
      *
      * For each field resolved by resolve_configured_profile_fields() that differs from what is currently
-     * stored, includes it in a single user_update_user() call (so the standard user_updated event fires,
-     * as for any other Moodle profile update) and traces one line per changed field, then applies the
+     * stored, includes it in a single user update call (\core\user::update_user() on Moodle 5.3+,
+     * user_update_user() before), so the standard user_updated event fires as for any other Moodle
+     * profile update, and traces one line per changed field, then applies the
      * same change to the in-memory $user rather than re-reading it from the database. An omitted field
      * (no source configured, an absent attribute, or a value cleaning to '') leaves the stored field
      * untouched rather than blanking it. When `user_field_update_existing` is disabled, or when no
@@ -497,8 +505,14 @@ class person_converter {
         }
 
         if ($haschanges) {
-            require_once($CFG->dirroot . '/user/lib.php');
-            user_update_user($updatedata, false, true);
+            // Moodle 5.3 deprecates user_update_user() in favour of \core\user::update_user(), which does
+            // not exist before 5.3: use whichever this Moodle provides.
+            if (method_exists(user::class, 'update_user')) {
+                user::update_user($updatedata, false, true);
+            } else {
+                require_once($CFG->dirroot . '/user/lib.php');
+                user_update_user($updatedata, false, true);
+            }
         }
 
         return $user;

@@ -26,10 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->version   = 2026083003;        // The current plugin version (Date: YYYYMMDDXX).
 $plugin->requires  = 2024100700;        // Requires Moodle 4.5 LTS or later (CI-verified range).
-$plugin->supported = [
-    405,
-    502,
-];
+$plugin->supported = [405, 503];
 $plugin->component = 'enrol_eduapi';    // Full name of the plugin (used for diagnostics).
 $plugin->release = '1.2.0';
 $plugin->maturity = MATURITY_STABLE;
