@@ -67,7 +67,7 @@ class fake_paginated_iterator implements Iterator {
      *
      * @return  mixed
      */
-    public function current(): mixed { // @codingStandardsIgnoreLine
+    public function current(): mixed { // phpcs:ignore
         return $this->items[$this->position];
     }
 
@@ -76,7 +76,7 @@ class fake_paginated_iterator implements Iterator {
      *
      * @return  mixed
      */
-    public function key(): mixed { // @codingStandardsIgnoreLine
+    public function key(): mixed { // phpcs:ignore
         return $this->position;
     }
 

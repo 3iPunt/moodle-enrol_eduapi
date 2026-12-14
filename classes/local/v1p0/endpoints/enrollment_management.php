@@ -40,7 +40,7 @@ use enrol_eduapi\local\endpoint;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class enrollment_management extends endpoint {
-    // @codingStandardsIgnoreStart UpperCaseConstantNameSniff
+    // phpcs:disable Generic.NamingConventions.UpperCaseConstantName
 
     /** @var string Operation id to fetch all enrollments */
     const getAllEnrollments = 'getAllEnrollments';
@@ -54,7 +54,7 @@ class enrollment_management extends endpoint {
     /** @var string Operation id to fetch all enrollments for a component offering */
     const getAllEnrollmentsForComponentOffering = 'getAllEnrollmentsForComponentOffering';
 
-    // @codingStandardsIgnoreEnd UpperCaseConstantNameSniff
+    // phpcs:enable Generic.NamingConventions.UpperCaseConstantName
 
     /** @var array List of commands and their configuration */
     protected static $commands = [
