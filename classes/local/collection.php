@@ -84,7 +84,7 @@ abstract class collection implements IteratorAggregate {
      *
      * @return  Traversable
      */
-    public function getIterator(): Traversable { // @codingStandardsIgnoreLine
+    public function getIterator(): Traversable { // phpcs:ignore
         return (function () {
             yield from $this->get_data();
         })();

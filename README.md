@@ -117,7 +117,7 @@ its offering, and the next sync treats the offering as new.
 
 ## Requirements
 
-- Moodle 4.5 or later.
+- Moodle 4.5 – 5.3.
 - No other plugins required.
 - Network access from the Moodle server to the configured Edu-API provider.
 

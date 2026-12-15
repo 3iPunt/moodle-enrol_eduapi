@@ -8,7 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16
+        # Moodle 5.3 requires PostgreSQL 17 or later.
+        image: postgres:17
         env:
           POSTGRES_USER: 'postgres'
           POSTGRES_HOST_AUTH_METHOD: 'trust'
@@ -30,7 +31,7 @@ jobs:
       matrix:
         php-versions: ['8.3', '8.4']
         database: ['pgsql', 'mariadb']
-        moodle-branch: ['MOODLE_405_STABLE', 'MOODLE_500_STABLE', 'MOODLE_502_STABLE']
+        moodle-branch: ['MOODLE_405_STABLE', 'MOODLE_500_STABLE', 'MOODLE_501_STABLE', 'MOODLE_502_STABLE', 'MOODLE_503_STABLE']
         exclude:
           # Moodle 4.5 does not support PHP 8.4.
           - moodle-branch: 'MOODLE_405_STABLE'

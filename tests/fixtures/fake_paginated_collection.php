@@ -65,7 +65,7 @@ class fake_paginated_collection implements IteratorAggregate {
      *
      * @return  Iterator
      */
-    public function getIterator(): Iterator { // @codingStandardsIgnoreLine
+    public function getIterator(): Iterator { // phpcs:ignore
         return new fake_paginated_iterator($this->items, $this->failatposition);
     }
 }
